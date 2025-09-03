@@ -7,6 +7,7 @@ module.exports = defineConfig({
       // implement node event listeners here
       
     },
+    projectId: "kz691k",
     video: true,
     reporter: 'mochawesome',
     reporterOptions: {
