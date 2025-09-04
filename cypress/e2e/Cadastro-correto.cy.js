@@ -1,13 +1,13 @@
 describe('Página de cadastro', () => {
-  it('Deve preencher os campos corretamente para cadastrar um novo usuário', () => {
+  beforeEach(() => {
     cy.visit('https://adopet-frontend-cypress.vercel.app/');
-
     cy.get('[data-test="register-button"]').click();
-    cy.get('[data-test="input-name"]').type('Erick Archanjo de Jesus');
-    cy.get('[data-test="input-email"]').type('erick-archanjo@hotmail.com');
-    cy.get('[data-test="input-password"]').type('Senha123');
-    cy.get('[data-test="input-confirm-password"]').type('Senha123');
-    cy.get('[data-test="submit-button"]').click(); 
+  })
+
+  it('Deve preencher os campos corretamente para cadastrar um novo usuário', () => {
+    cy.cadastro('Erick Archanjo de Jesus', 'erick-archanjo@hotmail.com','Senha123','Senha123');
+
+    
 
   })
 })

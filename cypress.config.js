@@ -7,14 +7,14 @@ module.exports = defineConfig({
       // implement node event listeners here
       
     },
-    projectId: "kz691k",
-    video: true,
+    projectId: "bevpqk",
+    video: false,
     reporter: 'mochawesome',
     reporterOptions: {
       reportDir: 'cypress/results',
       overwrite: false,
       html: true,
-      json: false,
+      json: true,
       timestamp: "mmddyyyy_HHMMss"
     },
   },

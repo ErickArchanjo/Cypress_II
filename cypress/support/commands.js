@@ -1,3 +1,5 @@
+
+///Login
 Cypress.Commands.add('login', (email, senha) => { 
     
     cy.get('[data-test="input-loginEmail"]').type(email);
@@ -5,6 +7,36 @@ Cypress.Commands.add('login', (email, senha) => {
     cy.get('[data-test="submit-button"]').click();
 
 })
+//Login Incorreto
+Cypress.Commands.add('loginIncorreto', () => { 
+    cy.contains('É necessário informar um endereço de email').should('be.visible');
+    cy.contains('Insira sua senha').should('be.visible');
+    
+})
+//Cadastro Correto
+Cypress.Commands.add('cadastro', (nome, email, senha, senhaConfirm) => { 
+
+    cy.get('[data-test="input-name"]').type(nome);
+    cy.get('[data-test="input-email"]').type(email);
+    cy.get('[data-test="input-password"]').type(senha);
+    cy.get('[data-test="input-confirm-password"]').type(senhaConfirm);
+    cy.get('[data-test="submit-button"]').click(); 
+
+
+
+}) 
+//Cadastro Incorreto
+Cypress.Commands.add('cadastroIncorreto', (nome) => { 
+    
+    cy.get('input[name="nome"]').type(nome);
+    cy.get('[data-test="submit-button"]').click(); 
+
+    cy.contains('É necessário informar um endereço de email').should('be.visible');
+    cy.contains('Crie uma senha').should('be.visible');
+    cy.contains('Repita a senha criada acima').should('be.visible')
+ })
+
+
 
 
 // ***********************************************
