@@ -8,6 +8,7 @@ describe('Página de cadastro', () => {
   it('Deve checar a etapa de login', () => {
 
     cy.login('erick-archanjo@hotmail.com', 'Senha123');
+    
   
 
   })

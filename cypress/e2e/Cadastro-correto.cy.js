@@ -9,5 +9,5 @@ describe('Página de cadastro', () => {
 
     
 
-  })
+  }) 
 })
